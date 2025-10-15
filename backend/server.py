@@ -196,7 +196,7 @@ async def create_subscription(subscription_data: SubscriptionCreate, current_use
     # Create subscription record
     subscription = Subscription(
         user_id=current_user.id,
-        paypal_subscription_id=paypal_subscription_id,
+        paypal_subscription_id=subscription_data.paypal_subscription_id,
         status="active",
         amount=50.0,
         end_date=datetime.now(timezone.utc) + timedelta(days=30)
