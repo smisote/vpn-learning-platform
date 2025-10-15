@@ -188,8 +188,11 @@ async def get_tutorial(step_id: str, current_user: User = Depends(get_current_us
 
 # ==================== SUBSCRIPTION ROUTES ====================
 
+class SubscriptionCreate(BaseModel):
+    paypal_subscription_id: str
+
 @api_router.post("/subscription/create")
-async def create_subscription(paypal_subscription_id: str, current_user: User = Depends(get_current_user)):
+async def create_subscription(subscription_data: SubscriptionCreate, current_user: User = Depends(get_current_user)):
     # Create subscription record
     subscription = Subscription(
         user_id=current_user.id,
