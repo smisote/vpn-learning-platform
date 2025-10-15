@@ -477,6 +477,10 @@ function SubscribeButton() {
 
 @api_router.post("/admin/seed-downloads")
 async def seed_downloads():
+    # Check if downloads already exist
+    existing_count = await db.downloads.count_documents({})
+    if existing_count > 0:
+        return {'message': f'Downloads already seeded ({existing_count} downloads exist)'}
     downloads_data = [
         {
             'filename': 'VPN-App-Android.apk',
