@@ -257,6 +257,10 @@ async def get_downloads(current_user: User = Depends(get_current_user)):
 
 @api_router.post("/admin/seed-tutorials")
 async def seed_tutorials():
+    # Check if tutorials already exist
+    existing_count = await db.tutorials.count_documents({})
+    if existing_count > 0:
+        return {'message': f'Tutorials already seeded ({existing_count} tutorials exist)'}
     tutorials_data = [
         {
             'step_number': 1,
